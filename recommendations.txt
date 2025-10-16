@@ -1,0 +1,14 @@
+Other recommendations
+----------------------------------
+
+1- There is no outputs here which means whoever is running this will need to poke around the gui to find e.g. load-balancer url, instance ip, etc. Some outputs will save the time spent on clicking aroun the web.
+
+2- There is no TF version or provider version pinned in the root module and this is not best practice. It will not be ideal for production grade environment unless you are in for surprises!
+
+3- This TF root module keeps state file to local on the laptop. This is fine for single user trying things out but for collabration and production environment, state file needs to be kept save and shared securely with other team members. One widely use method is use
+- s3 as backend for the state file with versioning enable so you have fall back state
+- use mongo for locks or s3 locking
+
+4- Use modules to make the code re-usable, easier to manage and minimise blast radius. Break the root module to small modules: Network(vpc,subnets, route tables, nats), ALB, ASG, RDS.
+
+5- Use default_tags in  the modules so each resource comes with default tags already 
